@@ -1,0 +1,41 @@
+import { useState } from 'react';
+import TrafficLights from './components/TrafficLights.jsx';
+import Footer from './components/Footer.jsx';
+import { playStateSound } from './lib/sounds.js';
+
+const STATES = [
+  { key: 'green',  label: '조용한 활동 중', className: 'state-green' },
+  { key: 'yellow', label: '작은 소리로',    className: 'state-yellow' },
+  { key: 'red',    label: '정숙하세요',     className: 'state-red' },
+];
+
+export default function App() {
+  const [index, setIndex] = useState(0);
+  const [blinkKey, setBlinkKey] = useState(0);
+
+  const current = STATES[index];
+
+  const handleClick = () => {
+    const next = (index + 1) % STATES.length;
+    setIndex(next);
+    setBlinkKey((k) => k + 1);
+    playStateSound(STATES[next].key);
+  };
+
+  return (
+    <div
+      className={`app-root ${current.className}`}
+      onClick={handleClick}
+      role="button"
+      tabIndex={0}
+    >
+      <TrafficLights activeIndex={index} />
+
+      <h1 key={blinkKey} className="state-message alert-blink">
+        {current.label}
+      </h1>
+
+      <Footer />
+    </div>
+  );
+}
