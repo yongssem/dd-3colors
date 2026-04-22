@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import TrafficLights from './components/TrafficLights.jsx';
 import Footer from './components/Footer.jsx';
+import AlertButton from './components/AlertButton.jsx';
+import Notepad from './components/Notepad.jsx';
 import { playStateSound } from './lib/sounds.js';
 
 const STATES = [
@@ -34,6 +36,14 @@ export default function App() {
       <h1 key={blinkKey} className="state-message alert-blink">
         {current.label}
       </h1>
+
+      <div className="side-panel side-left">
+        <AlertButton />
+      </div>
+
+      <div className="side-panel side-right">
+        <Notepad />
+      </div>
 
       <Footer />
     </div>

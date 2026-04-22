@@ -27,6 +27,18 @@ function beep({ freq, duration, startTime = 0, type = 'square', volume = 0.18 })
   osc.stop(now + duration + 0.02);
 }
 
+export function playAlertSound() {
+  // 긴급 경고음 - 삐용삐용 사이렌 (4회)
+  beep({ freq: 900, duration: 0.15, startTime: 0,    volume: 0.25 });
+  beep({ freq: 600, duration: 0.15, startTime: 0.15, volume: 0.25 });
+  beep({ freq: 900, duration: 0.15, startTime: 0.30, volume: 0.25 });
+  beep({ freq: 600, duration: 0.15, startTime: 0.45, volume: 0.25 });
+  beep({ freq: 900, duration: 0.15, startTime: 0.60, volume: 0.25 });
+  beep({ freq: 600, duration: 0.15, startTime: 0.75, volume: 0.25 });
+  beep({ freq: 900, duration: 0.15, startTime: 0.90, volume: 0.25 });
+  beep({ freq: 600, duration: 0.15, startTime: 1.05, volume: 0.25 });
+}
+
 export function playStateSound(key) {
   switch (key) {
     case 'green':
