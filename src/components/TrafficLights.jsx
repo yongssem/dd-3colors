@@ -4,16 +4,25 @@ const LIGHTS = [
   { key: 'red',    color: '#EF4444' },
 ];
 
-export default function TrafficLights({ activeIndex }) {
+export default function TrafficLights({ activeIndex, onSelect }) {
   return (
     <div className="pixel-lights">
       {LIGHTS.map((light, i) => {
         const isActive = i === activeIndex;
         return (
-          <div
+          <button
             key={light.key}
+            type="button"
             className={`pixel-light ${isActive ? 'active' : ''}`}
-            style={isActive ? { background: light.color, color: light.color } : undefined}
+            style={{
+              background: light.color,
+              color: light.color,
+            }}
+            aria-label={light.key}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect?.(i);
+            }}
           />
         );
       })}

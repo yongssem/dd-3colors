@@ -17,11 +17,14 @@ export default function App() {
 
   const current = STATES[index];
 
-  const handleClick = () => {
-    const next = (index + 1) % STATES.length;
+  const goTo = (next) => {
     setIndex(next);
     setBlinkKey((k) => k + 1);
     playStateSound(STATES[next].key);
+  };
+
+  const handleClick = () => {
+    goTo((index + 1) % STATES.length);
   };
 
   return (
@@ -31,7 +34,7 @@ export default function App() {
       role="button"
       tabIndex={0}
     >
-      <TrafficLights activeIndex={index} />
+      <TrafficLights activeIndex={index} onSelect={goTo} />
 
       <h1 key={blinkKey} className="state-message alert-blink">
         {current.label}
