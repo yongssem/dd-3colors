@@ -43,60 +43,138 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 4vh 2vw;
+  padding: 2vh 2vw;
   transition: background-color 0.1s steps(2);
 }
+
+/* CRT 스캔라인 오버레이 */
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: multiply;
+  z-index: 5;
+}
+
+/* 상단 바 (타이머 + 힌트) */
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.timer-chip {
+  background: var(--pixel-dark);
+  color: white;
+  border: 3px solid white;
+  box-shadow: 4px 4px 0 var(--pixel-shadow);
+  padding: 0.4rem 0.9rem;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.hint {
+  color: white;
+  font-size: 1.1rem;
+  text-align: right;
+  text-shadow:
+    2px 2px 0 var(--pixel-dark),
+    -1px -1px 0 var(--pixel-dark),
+    1px -1px 0 var(--pixel-dark),
+    -1px 1px 0 var(--pixel-dark);
+  opacity: 0.95;
+  line-height: 1.4;
+}
+
+/* 픽셀 신호등 하우징 */
+.pixel-housing {
+  position: relative;
+  background: var(--pixel-dark);
+  border: 5px solid var(--pixel-white);
+  box-shadow: 10px 10px 0 var(--pixel-shadow);
+  padding: 36px 36px 28px;
+  margin-top: 1vh;
+  z-index: 2;
+}
+
+.pixel-housing-bolts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pixel-housing-bolts span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--pixel-white);
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,0.5);
+}
+.pixel-housing-bolts span:nth-child(1) { top: 8px;    left: 8px; }
+.pixel-housing-bolts span:nth-child(2) { top: 8px;    right: 8px; }
+.pixel-housing-bolts span:nth-child(3) { bottom: 8px; left: 8px; }
+.pixel-housing-bolts span:nth-child(4) { bottom: 8px; right: 8px; }
 
 /* 픽셀 신호등 (각진 원) */
 .pixel-lights {
   display: flex;
   flex-direction: row;
-  gap: 40px;
-  margin-top: 2vh;
+  gap: 36px;
 }
 
 .pixel-light {
   width: 160px;
   height: 160px;
-  border: 5px solid var(--pixel-dark);
-  box-shadow: 8px 8px 0 var(--pixel-shadow);
+  border: 5px solid #000;
+  box-shadow: 6px 6px 0 #000 inset, 8px 8px 0 var(--pixel-shadow);
   border-radius: 0 !important;
-  opacity: 0.3;
-  background: #374151;
-  transition: opacity 0.1s steps(2);
+  opacity: 0.35;
+  background: #2C3445;
+  transition: opacity 0.1s steps(2), transform 0.1s steps(2);
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pixel-light:hover {
+  opacity: 0.7;
+  transform: translate(-2px, -2px);
 }
 .pixel-light.active {
   opacity: 1;
   box-shadow:
+    6px 6px 0 rgba(255,255,255,0.25) inset,
     8px 8px 0 var(--pixel-shadow),
-    0 0 40px currentColor;
+    0 0 50px currentColor;
+}
+.pixel-light-icon {
+  font-size: 4.5rem;
+  filter: drop-shadow(2px 2px 0 #000);
 }
 
 /* 중앙 상태 메시지 */
 .state-message {
   color: white;
-  font-size: 10rem;
+  font-size: 9rem;
   margin: 0;
   text-align: center;
   line-height: 1.1;
+  z-index: 2;
   text-shadow:
     6px 6px 0 var(--pixel-dark),
     -3px -3px 0 var(--pixel-dark),
     3px -3px 0 var(--pixel-dark),
     -3px 3px 0 var(--pixel-dark);
-}
-
-.hint {
-  color: white;
-  font-size: 1.5rem;
-  margin-top: 1rem;
-  text-align: center;
-  text-shadow:
-    3px 3px 0 var(--pixel-dark),
-    -1px -1px 0 var(--pixel-dark),
-    1px -1px 0 var(--pixel-dark),
-    -1px 1px 0 var(--pixel-dark);
-  opacity: 0.9;
 }
 
 /* 상태 전환 애니메이션 */
@@ -113,7 +191,8 @@ body {
   color: white;
   font-size: 1rem;
   text-align: center;
-  padding: 1rem;
+  padding: 0.6rem 1rem;
+  z-index: 10;
   text-shadow:
     2px 2px 0 var(--pixel-dark),
     -1px -1px 0 var(--pixel-dark),
@@ -127,7 +206,11 @@ body {
 
 /* 반응형 — 프로젝터/태블릿 대응 */
 @media (max-width: 768px) {
-  .state-message { font-size: 5rem; }
-  .pixel-light { width: 100px; height: 100px; }
-  .pixel-lights { gap: 20px; }
+  .state-message { font-size: 4rem; }
+  .pixel-light { width: 90px; height: 90px; }
+  .pixel-light-icon { font-size: 2.6rem; }
+  .pixel-lights { gap: 18px; }
+  .pixel-housing { padding: 24px 20px 18px; }
+  .hint { font-size: 0.85rem; }
+  .timer-chip { font-size: 1rem; }
 }
