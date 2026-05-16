@@ -1,7 +1,7 @@
 const LIGHTS = [
-  { key: 'green',  color: '#22C55E', icon: '🌱' },
-  { key: 'yellow', color: '#FBBF24', icon: '✋' },
-  { key: 'red',    color: '#EF4444', icon: '🤫' },
+  { key: 'green',  color: '#22C55E', icon: '🌱', label: 'GO · 조용' },
+  { key: 'yellow', color: '#FBBF24', icon: '✋', label: 'SLOW · 작게' },
+  { key: 'red',    color: '#EF4444', icon: '🤫', label: 'STOP · 정숙' },
 ];
 
 export default function TrafficLights({ activeIndex, onPick }) {
@@ -23,7 +23,7 @@ export default function TrafficLights({ activeIndex, onPick }) {
                 e.stopPropagation();
                 onPick?.(i);
               }}
-              aria-label={light.key}
+              aria-label={light.label}
             >
               <span className="pixel-light-icon">{isActive ? light.icon : ''}</span>
             </button>
