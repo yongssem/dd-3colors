@@ -383,6 +383,14 @@ body {
   transform: rotate(0deg) translate(-2px, -2px);
   box-shadow: 9px 9px 0 var(--shadow);
 }
+.signal-updates {
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  letter-spacing: normal;
+}
+.signal-updates summary { cursor: pointer; padding: 0.35rem; }
+.signal-updates summary:focus-visible { outline: 2px solid var(--accent); }
+.signal-updates ul { max-width: 24rem; margin: 0.35rem auto; padding-left: 1.2rem; text-align: left; }
 .pixel-footer a {
   color: var(--accent);
   text-decoration: underline;
