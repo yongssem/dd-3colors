@@ -42,6 +42,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.target instanceof Element && e.target.closest('summary, a[href]')) return;
       if (e.key === '1') goTo(0);
       else if (e.key === '2') goTo(1);
       else if (e.key === '3') goTo(2);
